@@ -1,69 +1,369 @@
 <!DOCTYPE html>
-<html lang="am">
+<html lang="am" dir="ltr">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ሰላም መስጂድ</title>
+  <title>ሰላም መስጂድ | Selam Mosque</title>
+  <!-- የአማርኛ እና የአረብኛ ፎንቶች -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;600;700&family=Noto+Sans+Ethiopic:wght@400;600;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
   <style>
+    :root {
+      --primary: #0f5132;
+      --primary-light: #198754;
+      --accent: #d4af37;
+      --bg: #f4f7f5;
+      --card-bg: #ffffff;
+      --text: #1f2937;
+      --text-muted: #6b7280;
+    }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: "Noto Sans Ethiopic", Arial, sans-serif; line-height: 1.7; color: #1f2937; background: #f9fafb; }
-    header { background: #0f5132; color: #fff; text-align: center; padding: 40px 16px; }
-    header h1 { font-size: 2rem; margin-bottom: 8px; }
-    nav { background: #146c43; text-align: center; padding: 10px; position: sticky; top: 0; }
-    nav a { color: #fff; text-decoration: none; margin: 0 10px; font-weight: bold; }
-    section { max-width: 800px; margin: 24px auto; padding: 20px; background: #fff; border-radius: 10px; box-shadow: 0 1px 4px rgba(0,0,0,0.1); }
-    h2 { color: #0f5132; margin-bottom: 12px; border-bottom: 2px solid #d1e7dd; padding-bottom: 6px; }
-    table { width: 100%; border-collapse: collapse; }
-    td, th { padding: 10px; border-bottom: 1px solid #e5e7eb; text-align: left; }
-    footer { text-align: center; padding: 20px; color: #6b7280; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: "Noto Sans Ethiopic", "Inter", Arial, sans-serif;
+      line-height: 1.7;
+      color: var(--text);
+      background: var(--bg);
+    }
+
+    /* አረብኛ ሲመረጥ የሚሆን ፎንት */
+    html[lang="ar"] body {
+      font-family: "Noto Naskh Arabic", Arial, sans-serif;
+    }
+
+    /* የላይኛው የቋንቋ መቀያየሪያ */
+    .top-bar {
+      background: #0a3622;
+      padding: 8px 16px;
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+    .lang-btn {
+      background: rgba(255, 255, 255, 0.15);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      padding: 4px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-family: inherit;
+      transition: all 0.2s;
+    }
+    .lang-btn:hover, .lang-btn.active {
+      background: var(--accent);
+      color: #0a3622;
+      border-color: var(--accent);
+      font-weight: bold;
+    }
+
+    /* ዋናው ርዕስ (Header) */
+    header {
+      background: linear-gradient(135deg, var(--primary) 0%, #0a3622 100%);
+      color: #fff;
+      text-align: center;
+      padding: 56px 20px;
+      border-bottom: 4px solid var(--accent);
+    }
+    header h1 {
+      font-size: 2.3rem;
+      margin-bottom: 10px;
+      letter-spacing: 0.5px;
+    }
+    header p {
+      font-size: 1.1rem;
+      opacity: 0.9;
+    }
+
+    /* ማውጫ (Navigation) */
+    nav {
+      background: var(--primary-light);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      padding: 4px;
+    }
+    nav a {
+      color: #fff;
+      text-decoration: none;
+      padding: 12px 18px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: background 0.2s;
+      border-radius: 6px;
+    }
+    nav a:hover {
+      background: rgba(255,255,255,0.18);
+    }
+
+    /* ዋና ክፍሎች (Sections) */
+    main {
+      max-width: 850px;
+      margin: 28px auto;
+      padding: 0 16px;
+    }
+    section {
+      background: var(--card-bg);
+      margin-bottom: 24px;
+      padding: 28px;
+      border-radius: 12px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+      border-top: 3px solid var(--primary);
+    }
+    h2 {
+      color: var(--primary);
+      margin-bottom: 16px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid #e6f2ec;
+      font-size: 1.5rem;
+    }
+
+    /* የሶላት ሰዓት ሠንጠረዥ */
+    .table-wrap { overflow-x: auto; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 8px;
+    }
+    th, td {
+      padding: 12px 16px;
+      border-bottom: 1px solid #e5e7eb;
+      text-align: start;
+    }
+    th {
+      background: #e9f5ef;
+      color: var(--primary);
+      font-weight: 700;
+    }
+    tr:hover td {
+      background: #f8faf9;
+    }
+    .jumuah-row td {
+      background: #fef9e7;
+      font-weight: bold;
+      color: #7d6608;
+    }
+
+    /* የዜና ካርድ */
+    .news-card {
+      background: #f8faf9;
+      border-inline-start: 4px solid var(--accent);
+      padding: 16px;
+      border-radius: 6px;
+    }
+    .news-card h3 {
+      color: var(--primary);
+      margin-bottom: 6px;
+      font-size: 1.1rem;
+    }
+
+    /* አድራሻ */
+    .contact-item {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 10px;
+      font-size: 1.05rem;
+    }
+
+    footer {
+      text-align: center;
+      padding: 24px 16px;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      border-top: 1px solid #e5e7eb;
+      background: #fff;
+      margin-top: 40px;
+    }
   </style>
 </head>
 <body>
 
+  <!-- የቋንቋ መቀያየሪያ አዝራሮች -->
+  <div class="top-bar">
+    <button class="lang-btn active" onclick="setLanguage('am')">አማርኛ</button>
+    <button class="lang-btn" onclick="setLanguage('en')">English</button>
+    <button class="lang-btn" onclick="setLanguage('ar')">العربية</button>
+  </div>
+
   <header>
-    <h1>ሰላም መስጂድ</h1>
-    <p>እስታይሽ ከተማ፣ ጋዞ ወረዳ 01 ቀበሌ</p>
+    <h1 data-i18n="title">ሰላም መስጂድ</h1>
+    <p data-i18n="subtitle">እስታይሽ ከተማ፣ ጋዙ ወረዳ 01 ቀበሌ</p>
   </header>
 
   <nav>
-    <a href="#about">ስለ እኛ</a>
-    <a href="#prayer">የሶላት ሰዓት</a>
-    <a href="#news">ዜና</a>
-    <a href="#contact">አድራሻ</a>
+    <a href="#about" data-i18n="nav_about">ስለ እኛ</a>
+    <a href="#prayer" data-i18n="nav_prayer">የሶላት ሰዓት</a>
+    <a href="#news" data-i18n="nav_news">ዜና</a>
+    <a href="#contact" data-i18n="nav_contact">አድራሻ</a>
   </nav>
 
-  <section id="about">
-    <h2>ስለ መስጂዱ</h2>
-    <p>ሰላም መስጂድ በእስታይሽ ከተማ ጋዞ ወረዳ 01 ቀበሌ የሚገኝ መስጂድ ነው። ወደ ድረ ገጻችን እንኳን በደህና መጡ። እዚህ ስለ መስጂዱ፣ የሶላት ሰዓቶችና ስለሚካሄዱ ፕሮግራሞች መረጃ ያገኛሉ።</p>
-  </section>
+  <main>
+    <section id="about">
+      <h2 data-i18n="about_title">ስለ መስጂዱ</h2>
+      <p data-i18n="about_text">ሰላም መስጂድ በእስታይሽ ከተማ ጋዞ ወረዳ 01 ቀበሌ የሚገኝ መስጂድ ነው። ወደ ድረ-ገጻችን እንኳን በደህና መጡ። እዚህ ስለ መስጂዱ፣ የሶላት ሰዓቶችና ስለሚካሄዱ ሃይማኖታዊና ማህበራዊ ፕሮግራሞች መረጃ ያገኛሉ።</p>
+    </section>
 
-  <section id="prayer">
-    <h2>የሶላት ሰዓት</h2>
-    <table>
-      <tr><th>ሶላት</th><th>ሰዓት</th></tr>
-      <tr><td>ፈጅር</td><td>11:30</td></tr>
-      <tr><td>ዙሁር</td><td>06:30</td></tr>
-      <tr><td>አሱር</td><td>09:45</td></tr>
-      <tr><td>መግሪብ</td><td>12:37</td></tr>
-      <tr><td>ኢሻ</td><td>01:30</td></tr>
-      <tr><td>ጁምዓ</td><td>06:25</td></tr>
-    </table>
-  </section>
+    <section id="prayer">
+      <h2 data-i18n="prayer_title">የሶላት ሰዓት</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th data-i18n="th_prayer">ሶላት</th>
+              <th data-i18n="th_time">ሰዓት</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td data-i18n="fajr">ፈጅር</td><td data-i18n="tbd">11:30 pm</td></tr>
+            <tr><td data-i18n="dhuhr">ዙሁር</td><td data-i18n="tbd">06:30 am</td></tr>
+            <tr><td data-i18n="asr">አሱር</td><td data-i18n="tbd">10:00 am</td></tr>
+            <tr><td data-i18n="maghrib">መግሪብ</td><td data-i18n="tbd">12:40 am</td></tr>
+            <tr><td data-i18n="isha">ኢሻ</td><td data-i18n="tbd">01:30 pm</td></tr>
+            <tr class="jumuah-row"><td data-i18n="jumuah">ጁምዓ</td><td data-i18n="tbd">06:25 am</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
 
-  <section id="news">
-    <h2>ዜና እና ማስታወቂያ</h2>
-    <p>እዚህ ጋር የመስጂዱ ዜናዎችና ማስታወቂያዎች ይለጠፋሉ።</p>
-  </section>
+    <section id="news">
+      <h2 data-i18n="news_title">ዜና እና ማስታወቂያ</h2>
+      <div class="news-card">
+        <h3 data-i18n="news_item_title">እንኳን ደህና መጡ</h3>
+        <p data-i18n="news_text">እዚህ ጋር የመስጂዱ ወቅታዊ ዜናዎች፣ የትምህርት ፕሮግራሞችና ማስታወቂያዎች በተከታታይ ይለጠፋሉ።</p>
+      </div>
+    </section>
 
-  <section id="contact">
-    <h2>አድራሻ</h2>
-    <p><strong>ቦታ፡</strong> እስታይሽ ከተማ፣ ጋዙ ወረዳ 01 ቀበሌ</p>
-    <p><strong>ስልክ፡</strong> 0905090396</p>
-  </section>
+    <section id="contact">
+      <h2 data-i18n="contact_title">አድራሻ</h2>
+      <div class="contact-item">
+        <strong data-i18n="label_location">ቦታ፡</strong>
+        <span data-i18n="subtitle">እስታይሽ ከተማ፣ ጋዞ ወረዳ 01 ቀበሌ</span>
+      </div>
+      <div class="contact-item">
+        <strong data-i18n="label_phone">ስልክ፡</strong>
+        <span data-i18n="tbd">በኋላ ይሞላል</span>
+      </div>
+    </section>
+  </main>
 
   <footer>
-    <p>© ሰላም መስጂድ</p>
+    <p data-i18n="footer">© 2026 ሰላም መስጂድ። መብቱ በህግ የተጠበቀ ነው።</p>
   </footer>
+
+  <!-- የቋንቋ ትርጉሞች (JavaScript) -->
+  <script>
+    const translations = {
+      am: {
+        dir: "ltr",
+        title: "ሰላም መስጂድ",
+        subtitle: "እስታይሽ ከተማ፣ ጋዙ ወረዳ 01 ቀበሌ",
+        nav_about: "ስለ እኛ",
+        nav_prayer: "የሶላት ሰዓት",
+        nav_news: "ዜና",
+        nav_contact: "አድራሻ",
+        about_title: "ስለ መስጂዱ",
+        about_text: "ሰላም መስጂድ በእስታይሽ ከተማ ጋዙ ወረዳ 01 ቀበሌ የሚገኝ መስጂድ ነው። ወደ ድረ-ገጻችን እንኳን በደህና መጡ። እዚህ ስለ መስጂዱ፣ የሶላት ሰዓቶችና ስለሚካሄዱ ሃይማኖታዊና ማህበራዊ ፕሮግራሞች መረጃ ያገኛሉ።",
+        prayer_title: "የሶላት ሰዓት",
+        th_prayer: "ሶላት",
+        th_time: "ሰዓት",
+        fajr: "ፈጅር",
+        dhuhr: "ዙሁር",
+        asr: "አሱር",
+        maghrib: "መግሪብ",
+        isha: "ኢሻ",
+        jumuah: "ጁምዓ",
+        tbd: "በኋላ ይሞላል",
+        news_title: "ዜና እና ማስታወቂያ",
+        news_item_title: "እንኳን ደህና መጡ",
+        news_text: "እዚህ ጋር የመስጂዱ ወቅታዊ ዜናዎች፣ የትምህርት ፕሮግራሞችና ማስታወቂያዎች በተከታታይ ይለጠፋሉ።",
+        contact_title: "አድራሻ",
+        label_location: "ቦታ፡",
+        label_phone: "ስልክ፡",
+        footer: "© 2026 ሰላም መስጂድ። መብቱ በህግ የተጠበቀ ነው።"
+      },
+      en: {
+        dir: "ltr",
+        title: "Selam Mosque",
+        subtitle: "Estayish Town, Gazu Woreda, Kebele 01",
+        nav_about: "About Us",
+        nav_prayer: "Prayer Times",
+        nav_news: "News",
+        nav_contact: "Contact",
+        about_title: "About the Mosque",
+        about_text: "Selam Mosque is located in Estayish Town, Gazu Woreda, Kebele 01. Welcome to our official website. Here you can find information about the mosque, daily prayer times, and upcoming religious and community programs.",
+        prayer_title: "Prayer Times",
+        th_prayer: "Prayer",
+        th_time: "Time",
+        fajr: "Fajr",
+        dhuhr: "Dhuhr",
+        asr: "Asr",
+        maghrib: "Maghrib",
+        isha: "Isha",
+        jumuah: "Jumu'ah (Friday)",
+        tbd: "To be updated",
+        news_title: "News & Announcements",
+        news_item_title: "Welcome",
+        news_text: "Latest mosque news, educational programs, and community announcements will be posted here regularly.",
+        contact_title: "Contact",
+        label_location: "Location:",
+        label_phone: "Phone:",
+        footer: "© 2026 Selam Mosque. All rights reserved."
+      },
+      ar: {
+        dir: "rtl",
+        title: "مسجد السلام",
+        subtitle: "مدينة إستايش، مقاطعة غازو، الحي 01",
+        nav_about: "عن المسجد",
+        nav_prayer: "أوقات الصلاة",
+        nav_news: "الأخبار",
+        nav_contact: "اتصل بنا",
+        about_title: "عن المسجد",
+        about_text: "يقع مسجد السلام في مدينة إستايش، مقاطعة غازو، الحي 01. أهلاً بكم في موقعنا الإلكتروني. تجدون هنا معلومات عن المسجد، وأوقات الصلاة، والبرامج الدينية والاجتماعية القادمة.",
+        prayer_title: "أوقات الصلاة",
+        th_prayer: "الصلاة",
+        th_time: "الوقت",
+        fajr: "الفجر",
+        dhuhr: "الظهر",
+        asr: "العصر",
+        maghrib: "المغرب",
+        isha: "العشاء",
+        jumuah: "الجمعة",
+        tbd: "سيتم التحديث لاحقاً",
+        news_title: "الأخبار والإعلانات",
+        news_item_title: "أهلاً بكم",
+        news_text: "سيتم نشر أخبار المسجد وبرامجه التعليمية وإعلاناته هنا باستمرار.",
+        contact_title: "اتصل بنا",
+        label_location: "الموقع:",
+        label_phone: "الهاتف:",
+        footer: "© 2026 مسجد السلام. جميع الحقوق محفوظة."
+      }
+    };
+
+    function setLanguage(lang) {
+      const data = translations[lang];
+      document.documentElement.lang = lang;
+      document.documentElement.dir = data.dir;
+
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const key = el.getAttribute("data-i18n");
+        if (data[key]) {
+          el.textContent = data[key];
+        }
+      });
+
+      document.querySelectorAll(".lang-btn").forEach(btn => {
+        btn.classList.remove("active");
+      });
+      event.target.classList.add("active");
+    }
+  </script>
 
 </body>
 </html>
