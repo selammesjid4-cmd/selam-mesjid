@@ -368,3 +368,33 @@ if (activeBtn) activeBtn.classList.add("active");
 
 </body>
 </html>
+<section id="register">
+  <h2 data-i18n="reg_title">የአባላት ምዝገባ</h2>
+  <p class="reg-intro" data-i18n="reg_desc">የሰላም መስጂድ አባል ለመሆን፣ እባክዎ ከታች ያለውን ቅጽ ይሙሉን።</p>
+
+  <form id="memberForm" class="reg-form" onsubmit="handleRegistration(event)">
+    <div class="form-group">
+      <label for="reg-email" data-i18n="reg_label_email">ኢሜይል (አማራጭ)</label>
+
+      <input type="email" id="reg-email" name="email" dir="ltr" data-i18n-placeholder="reg_ph_email" placeholder="example@email.com">
+    </div>
+
+    <div class="form-group">
+      <label for="reg-phone" data-i18n="reg_label_phone">ስልክ ቁጥር *</label>
+
+      <input type="tel" id="reg-phone" name="phone" required dir="ltr" data-i18n-placeholder="reg_ph_phone" placeholder="+251 9...">
+    </div>
+
+    <div class="form-group">
+      <label for="reg-name" data-i18n="reg_label_name">ሙሉ ስም *</label>
+
+     <input type="text" id="reg-name" name="full_name" required data-i18n-placeholder="reg_ph_name" placeholder="ሙሉ ስምዎን ያስገቡ">
+    </div>
+
+    <div class="form-group full-width">
+      <button type="submit" class="submit-btn" data-i18n="reg_submit">ይመዝገቡ</button>
+    </div>
+  </form>
+
+  <div id="reg-msg" class="form-msg" data-i18n="reg_success">እናመሰግናለን! የምዝገባ መረጃዎ በተሳካ ሁኔታ ተልኳልል።</div>
+</section>
