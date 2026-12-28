@@ -361,7 +361,8 @@
       document.querySelectorAll(".lang-btn").forEach(btn => {
         btn.classList.remove("active");
       });
-      event.target.classList.add("active");
+      const activeBtn = document.querySelector('.lang-btn[onclick*="' + lang + '"]');
+if (activeBtn) activeBtn.classList.add("active");
     }
   </script>
 
